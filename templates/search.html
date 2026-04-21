@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Railway Reservation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Railway Reservation System</h1>
+        <div class="nav">
+            <a href="/">Home</a>
+            <a href="/bookings">View Bookings</a>
+        </div>
+
+        <h2>Available Trains from {{ source }} to {{ destination }}</h2>
+
+        {% if trains %}
+            <div class="train-list">
+                {% for train in trains %}
+                    <div class="train-card">
+                        <h3>{{ train.train_name }}</h3>
+                        <p>Available Seats: {{ train.seats_available }}</p>
+                        {% if train.seats_available > 0 %}
+                            <a href="/payment/{{ train.train_id }}" class="btn">Proceed to Payment</a>
+                        {% else %}
+                            <span class="no-seats">No seats available</span>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No trains found for this route.</p>
+        {% endif %}
+
+        <a href="/" class="btn back-btn">Search Again</a>
+    </div>
+</body>
+</html>
